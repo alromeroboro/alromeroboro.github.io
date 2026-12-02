@@ -9,9 +9,9 @@ Cyberpunk-themed personal portfolio built with Astro, React, and Tailwind CSS v4
 ## Features
 
 - **Bilingual (EN / ES)** via Astro built-in i18n routing
-- **Sections:** Hero, About, Experience, Skills, Projects, Contact
+- **Single-page layout:** Hero, About, Skills, Experience, Projects, Contact
 - **Animated canvas rain** — 260 drops in cyan, fuchsia, and amber
-- **Cyberpunk visual system:** city skyline, fog layers, CRT scanlines, glitch animations, scrolling grid, holo panels, atmospheric orbs
+- **Cyberpunk visual system:** city banner and skyline, fog layers, CRT scanlines, neon name flicker, scrolling grid, atmospheric orbs
 - **Interactive Experience accordion** (React)
 - **View transitions** (Astro ClientRouter)
 - **Fully static output** — deploys to GitHub Pages
