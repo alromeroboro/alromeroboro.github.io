@@ -55,11 +55,11 @@ src/
 
 | Command | Action |
 |---|---|
-| `npm install` | Install dependencies |
-| `npx astro dev` | Dev server at localhost:4321 |
-| `npx astro build` | Production build → `dist/` |
-| `npx astro preview` | Preview production build |
-| `npx astro check` | TypeScript + Astro diagnostics |
+| `pnpm install` | Install dependencies |
+| `pnpm dev` | Dev server at localhost:4321 |
+| `pnpm build` | Production build → `dist/` |
+| `pnpm preview` | Preview production build |
+| `pnpm astro check` | TypeScript + Astro diagnostics |
 
 ---
 

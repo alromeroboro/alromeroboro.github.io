@@ -1,0 +1,4 @@
+# Dependencies allowed to run install scripts (pnpm blocks them by default).
+allowBuilds:
+  esbuild: true # verifies/installs its platform binary
+  sharp: true   # native image library used by Astro's image service
