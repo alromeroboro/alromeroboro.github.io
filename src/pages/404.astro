@@ -1,9 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { useTranslations } from '../i18n';
 const locale = Astro.currentLocale ?? 'en';
+const t = useTranslations(locale);
 ---
 
-<BaseLayout locale={locale} title="404 · SECTOR NOT FOUND" path="/">
+<BaseLayout locale={locale} title={`404 · ${t('notFound.title')}`} path="/">
 
   <section class="relative flex-1 flex flex-col items-center justify-center text-center px-4 py-16 gap-8 overflow-hidden err-section">
 
@@ -22,7 +24,7 @@ const locale = Astro.currentLocale ?? 'en';
       <!-- Status badge -->
       <div class="err-badge inline-flex items-center gap-2 px-3 py-1 border border-accent/30 text-[10px] tracking-[0.3em] text-accent/70 font-display uppercase">
         <span class="err-blink w-1.5 h-1.5 rounded-full bg-accent inline-block"></span>
-        ERROR · SIGNAL LOST
+        {t('notFound.badge')}
       </div>
 
       <!-- 404 glitch number -->
@@ -41,7 +43,7 @@ const locale = Astro.currentLocale ?? 'en';
 
       <!-- Sub-heading -->
       <p class="err-sub font-display text-accent text-sm sm:text-base tracking-[0.3em] uppercase text-shadow-[0_0_8px_--alpha(var(--color-accent)/53%)]">
-        SECTOR NOT FOUND
+        {t('notFound.title')}
       </p>
 
       <!-- Divider -->
@@ -49,7 +51,7 @@ const locale = Astro.currentLocale ?? 'en';
 
       <!-- Body copy -->
       <p class="err-body text-xs text-muted/60 tracking-widest leading-relaxed">
-        THE NODE YOU REQUESTED DOES NOT EXIST<br/>OR HAS BEEN MOVED TO ANOTHER SECTOR.
+        {t('notFound.body1')}<br/>{t('notFound.body2')}
       </p>
 
       <!-- CTA button -->
@@ -58,7 +60,7 @@ const locale = Astro.currentLocale ?? 'en';
         class="inline-flex items-center gap-3 border border-neon/50 text-neon btn-charge btn-charge-neon px-6 py-3 font-display text-xs tracking-[0.25em] uppercase px-3 shadow-[0_0_8px_--alpha(var(--color-neon)/13%)]"
       >
         <span class="text-base leading-none">◀</span>
-        RETURN TO BASE
+        {t('notFound.cta')}
       </a>
     </div>
 
@@ -66,9 +68,9 @@ const locale = Astro.currentLocale ?? 'en';
     <div class="flex gap-6 text-[9px] tracking-[0.25em] text-muted/30 font-display uppercase">
       <span>SYS&gt; ERR_404</span>
       <span class="text-accent/40">·</span>
-      <span>NODE: NULL</span>
+      <span>{t('notFound.node')}</span>
       <span class="text-accent/40">·</span>
-      <span>REROUTE RECOMMENDED</span>
+      <span>{t('notFound.reroute')}</span>
     </div>
 
   </section>

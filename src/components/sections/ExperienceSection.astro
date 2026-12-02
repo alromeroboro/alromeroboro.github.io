@@ -16,7 +16,7 @@ const localeJobs = jobs[locale] ?? jobs['en'];
   <SectionHeading label={t('sections.experience')} color="accent" mb="mb-10" />
   <div class="relative">
     <CornerBrackets color="accent" size="w-4 h-4" />
-    <ExperienceAccordion client:load jobs={localeJobs} skillIcons={skillIcons} />
+    <ExperienceAccordion client:load jobs={localeJobs} skillIcons={skillIcons} projectsLabel={t('experience.projects')} />
   </div>
-  <BackToTop color="accent" />
+  <BackToTop locale={locale} color="accent" />
 </HomeSection>

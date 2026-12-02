@@ -19,9 +19,11 @@ interface Job {
 interface Props {
   jobs: Job[];
   skillIcons: Record<string, string>;
+  /** Translated heading for the per-job projects sub-table */
+  projectsLabel: string;
 }
 
-export default function ExperienceAccordion({ jobs, skillIcons }: Props) {
+export default function ExperienceAccordion({ jobs, skillIcons, projectsLabel }: Props) {
   const [open, setOpen] = useState<number | null>(0);
 
   function SkillTag({ skill }: { skill: string }) {
@@ -118,7 +120,7 @@ export default function ExperienceAccordion({ jobs, skillIcons }: Props) {
                 {job.projects && job.projects.length > 0 && (
                   <div className="mt-4">
                     <p className="font-display text-accent/70 text-xs tracking-widest mb-2">
-                      PROJECTS
+                      {projectsLabel}
                     </p>
                     <div className="border border-accent/20 flex flex-col divide-y divide-accent/20">
                       {job.projects.map((project, pi) => (

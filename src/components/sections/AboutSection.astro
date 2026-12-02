@@ -35,7 +35,7 @@ const resumeUrl = locale === 'es'
         <CornerBrackets color="neon" size="w-4 h-4" hiOpacity={0.8} loOpacity={0.5} />
         <img
           src="/images/selfie.gif"
-          alt="Alberto Romero"
+          alt={t('about.photoAlt')}
           class="w-full h-auto block drop-shadow-[0_0_8px_--alpha(var(--color-neon)/35%),0_0_20px_--alpha(var(--color-neon)/15%)]"
         />
         <div class="absolute inset-0 pointer-events-none bg-[repeating-linear-gradient(0deg,transparent_0px,transparent_3px,--alpha(var(--color-neon)/4%)_3px,--alpha(var(--color-neon)/4%)_4px)]">
@@ -56,7 +56,7 @@ const resumeUrl = locale === 'es'
         class="w-full flex items-center justify-center border border-accent/50 text-accent btn-charge btn-charge-accent py-6 px-2 mt-1 shadow-[0_0_8px_--alpha(var(--color-accent)/13%)]"
       >
         <span class="text-[10px] font-display tracking-[0.25em] uppercase">
-          &#x25BC; {t('hero.downloadResume')}
+          &#x25BC; {t('about.downloadResume')}
         </span>
       </a>
     </div>
@@ -68,10 +68,10 @@ const resumeUrl = locale === 'es'
           <p class="font-name text-neon text-xl sm:text-2xl tracking-widest text-glow-neon leading-tight">
             {t('hero.name')}
           </p>
-          <img src="/images/logo.png" alt="AR" width="36" height="36" class="logo-mark" />
+          <img src="/images/logo.png" alt={t('about.logoAlt')} width="36" height="36" class="logo-mark" />
         </div>
         <p class="font-display text-fuchsia text-xs tracking-[0.3em] mt-1 uppercase text-shadow-[0_0_8px_--alpha(var(--color-fuchsia)/50%)]">
-          FRONTEND DEVELOPER
+          {t('about.title')}
         </p>
         <div class="h-px bg-gradient-to-r from-neon/30 to-transparent mt-3"></div>
       </div>
@@ -81,5 +81,5 @@ const resumeUrl = locale === 'es'
     </div>
 
   </div>
-  <BackToTop color="neon" />
+  <BackToTop locale={locale} color="neon" />
 </HomeSection>

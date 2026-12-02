@@ -25,9 +25,9 @@ const t = useTranslations(locale);
       </div>
       <div class="hidden lg:block w-px self-stretch bg-neon/20"></div>
       <div class="flex flex-col justify-center items-center lg:items-start gap-0.5 px-3 py-2">
-        <span class="text-[10px] tracking-widest uppercase">CONNECT</span>
-        <span class="hidden lg:block text-[9px] tracking-wider text-muted/60 uppercase">LINK: GITHUB</span>
-        <span class="hidden lg:block text-[9px] tracking-wider text-neon/70 uppercase">STATUS: AVAILABLE</span>
+        <span class="text-[10px] tracking-widest uppercase">{t('contact.connect')}</span>
+        <span class="hidden lg:block text-[9px] tracking-wider text-muted/60 uppercase">{t('contact.linkGithub')}</span>
+        <span class="hidden lg:block text-[9px] tracking-wider text-neon/70 uppercase">{t('contact.status')}</span>
       </div>
     </a>
     <a
@@ -43,11 +43,11 @@ const t = useTranslations(locale);
       </div>
       <div class="hidden lg:block w-px self-stretch bg-fuchsia/20"></div>
       <div class="flex flex-col justify-center items-center lg:items-start gap-0.5 px-3 py-2">
-        <span class="text-[10px] tracking-widest uppercase">SEND</span>
-        <span class="hidden lg:block text-[9px] tracking-wider text-muted/60 uppercase">LINK: LINKEDIN</span>
-        <span class="hidden lg:block text-[9px] tracking-wider text-fuchsia/70 uppercase">STATUS: AVAILABLE</span>
+        <span class="text-[10px] tracking-widest uppercase">{t('contact.send')}</span>
+        <span class="hidden lg:block text-[9px] tracking-wider text-muted/60 uppercase">{t('contact.linkLinkedin')}</span>
+        <span class="hidden lg:block text-[9px] tracking-wider text-fuchsia/70 uppercase">{t('contact.status')}</span>
       </div>
     </a>
   </div>
-  <BackToTop color="neon" />
+  <BackToTop locale={locale} color="neon" />
 </HomeSection>

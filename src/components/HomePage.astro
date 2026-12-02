@@ -13,7 +13,7 @@ interface Props { locale: string; }
 const { locale } = Astro.props;
 const t = useTranslations(locale);
 ---
-<BaseLayout locale={locale} title={`${t('hero.name')} | Portfolio`} path="/">
+<BaseLayout locale={locale} title={`${t('hero.name')} | ${t('meta.title')}`} path="/">
   <HeroSection locale={locale} />
   <AboutSection locale={locale} />
   <SkillsSection locale={locale} />

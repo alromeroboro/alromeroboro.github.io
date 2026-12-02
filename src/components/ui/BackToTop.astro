@@ -1,6 +1,9 @@
 ---
-interface Props { color?: 'neon' | 'amber' | 'accent' | 'fuchsia'; }
-const { color = 'neon' } = Astro.props;
+import { useTranslations } from '../../i18n';
+
+interface Props { locale: string; color?: 'neon' | 'amber' | 'accent' | 'fuchsia'; }
+const { locale, color = 'neon' } = Astro.props;
+const t = useTranslations(locale);
 const colorMap = {
   neon:    'text-neon/60    hover:text-neon',
   amber:   'text-amber/60   hover:text-amber',
@@ -11,6 +14,6 @@ const colorMap = {
 <div class="flex justify-center mt-8">
   <a href="#" class={`nav-scroll-btn group inline-flex flex-col items-center gap-0.5 transition-colors duration-300 ${colorMap[color]}`}>
     <span class="scroll-chevron-up text-base leading-none">▲</span>
-    <span class="text-[9px] tracking-[0.35em] font-display uppercase">TOP</span>
+    <span class="text-[9px] tracking-[0.35em] font-display uppercase">{t('nav.top')}</span>
   </a>
 </div>
