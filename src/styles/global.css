@@ -34,6 +34,9 @@ html {
   --shadow-accent:  0 0 8px #ff003c, 0 0 24px #ff003c44;
   --shadow-fuchsia: 0 0 8px #ff00c8, 0 0 24px #ff00c844;
   --shadow-amber:   0 0 8px #ff8c00, 0 0 24px #ff8c0044;
+
+  /* ── Animations ─────────────────────────── */
+  --animate-blink: blink 1s steps(1) infinite;
 }
 
 /* ── Custom utilities ──────────────────────── */
@@ -111,6 +114,9 @@ html {
 
 @utility panel-holo {
   animation: holo-pulse 5s ease-in-out infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
 }
 
 /* ── Charge sweep button ─────────────────────────────── */
@@ -188,41 +194,28 @@ html {
   }
 }
 
-/* CRT scanline sweep */
-@keyframes scanline {
-  0%   { transform: translateY(-100%); }
-  100% { transform: translateY(100vh); }
-}
-
-/* Cursor blink */
+/* Cursor blink — use with steps(1) for a hard on/off terminal cursor */
 @keyframes blink {
   0%, 100% { opacity: 1; }
   50%       { opacity: 0; }
 }
 
-/* Neon flicker */
-@keyframes flicker {
-  0%, 89%, 91%, 93%, 100% { opacity: 1; }
-  90%                       { opacity: 0.3; }
-  92%                       { opacity: 0.85; }
-}
-
 /* Holographic border — cycles cyan → fuchsia → amber */
 @keyframes holo-pulse {
   0%, 100% {
-    border-color: rgba(0, 255, 255, 0.35);
-    box-shadow: 0 0 14px rgba(0, 255, 255, 0.12),
-                inset 0 0 14px rgba(0, 255, 255, 0.04);
+    border-color: --alpha(var(--color-neon) / 35%);
+    box-shadow: 0 0 14px --alpha(var(--color-neon) / 12%),
+                inset 0 0 14px --alpha(var(--color-neon) / 4%);
   }
   33% {
-    border-color: rgba(255, 0, 200, 0.35);
-    box-shadow: 0 0 14px rgba(255, 0, 200, 0.12),
-                inset 0 0 14px rgba(255, 0, 200, 0.04);
+    border-color: --alpha(var(--color-fuchsia) / 35%);
+    box-shadow: 0 0 14px --alpha(var(--color-fuchsia) / 12%),
+                inset 0 0 14px --alpha(var(--color-fuchsia) / 4%);
   }
   66% {
-    border-color: rgba(255, 140, 0, 0.22);
-    box-shadow: 0 0 12px rgba(255, 140, 0, 0.09),
-                inset 0 0 12px rgba(255, 140, 0, 0.03);
+    border-color: --alpha(var(--color-amber) / 22%);
+    box-shadow: 0 0 12px --alpha(var(--color-amber) / 9%),
+                inset 0 0 12px --alpha(var(--color-amber) / 3%);
   }
 }
 
