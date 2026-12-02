@@ -17,8 +17,7 @@ const resumeUrl = locale === 'es'
   <SectionHeading label={t('sections.about')} color="neon" />
 
   <!-- HUD ID card -->
-  <div class="relative border border-neon/30 grid grid-cols-1 md:grid-cols-[280px_1fr]"
-       style="background: rgba(0,8,16,0.88); box-shadow: 0 0 24px rgba(0,255,255,0.08);">
+  <div class="relative border border-neon/30 grid grid-cols-1 md:grid-cols-[280px_1fr] bg-panel-neon/88 shadow-[0_0_24px_--alpha(var(--color-neon)/8%)]">
 
     <CornerBrackets color="neon" size="w-5 h-5" />
 
@@ -37,17 +36,14 @@ const resumeUrl = locale === 'es'
         <img
           src="/images/selfie.gif"
           alt="Alberto Romero"
-          class="w-full h-auto block"
-          style="filter: drop-shadow(0 0 8px rgba(0,255,255,0.35)) drop-shadow(0 0 20px rgba(0,255,255,0.15));"
+          class="w-full h-auto block drop-shadow-[0_0_8px_--alpha(var(--color-neon)/35%),0_0_20px_--alpha(var(--color-neon)/15%)]"
         />
-        <div class="absolute inset-0 pointer-events-none"
-             style="background: repeating-linear-gradient(0deg, transparent 0px, transparent 3px, rgba(0,255,255,0.04) 3px, rgba(0,255,255,0.04) 4px);">
+        <div class="absolute inset-0 pointer-events-none bg-[repeating-linear-gradient(0deg,transparent_0px,transparent_3px,--alpha(var(--color-neon)/4%)_3px,--alpha(var(--color-neon)/4%)_4px)]">
         </div>
       </div>
 
       <!-- Status badge -->
-      <div class="w-full border border-neon/30 py-1 px-2 text-center mt-1"
-           style="background: rgba(0,255,255,0.06);">
+      <div class="w-full border border-neon/30 py-1 px-2 text-center mt-1 bg-neon/6">
         <span class="text-[10px] font-display tracking-[0.25em] text-neon text-glow-neon uppercase">
           {t('about.status')}
         </span>
@@ -57,8 +53,7 @@ const resumeUrl = locale === 'es'
       <a
         href={resumeUrl}
         download
-        class="w-full flex items-center justify-center border border-accent/50 text-accent btn-charge btn-charge-accent py-6 px-2 mt-1"
-        style="box-shadow: 0 0 8px #ff003c22;"
+        class="w-full flex items-center justify-center border border-accent/50 text-accent btn-charge btn-charge-accent py-6 px-2 mt-1 shadow-[0_0_8px_--alpha(var(--color-accent)/13%)]"
       >
         <span class="text-[10px] font-display tracking-[0.25em] uppercase">
           &#x25BC; {t('hero.downloadResume')}
@@ -75,8 +70,7 @@ const resumeUrl = locale === 'es'
           </p>
           <img src="/images/logo.png" alt="AR" width="36" height="36" class="logo-mark" />
         </div>
-        <p class="font-display text-fuchsia text-xs tracking-[0.3em] mt-1 uppercase"
-           style="text-shadow: 0 0 8px rgba(255,0,200,0.5);">
+        <p class="font-display text-fuchsia text-xs tracking-[0.3em] mt-1 uppercase text-shadow-[0_0_8px_--alpha(var(--color-fuchsia)/50%)]">
           FRONTEND DEVELOPER
         </p>
         <div class="h-px bg-gradient-to-r from-neon/30 to-transparent mt-3"></div>

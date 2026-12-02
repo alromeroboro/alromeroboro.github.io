@@ -3,6 +3,10 @@ interface LangToggleProps {
   path: string;
 }
 
+/** Theme colour at a given opacity (0–100), resolved from the @theme CSS variables. */
+const alpha = (color: string, pct: number) =>
+  `color-mix(in oklab, ${color} ${pct}%, transparent)`;
+
 export default function LangToggle({ locale, path }: LangToggleProps) {
   const enHref = path;
   const esHref = `/es${path === '/' ? '' : path}`;
@@ -17,12 +21,13 @@ export default function LangToggle({ locale, path }: LangToggleProps) {
   const activeLocale = locale as 'en' | 'es';
   const isES = activeLocale === 'es';
 
-  const neon = '#00ffff';
-  const fuchsia = '#ff00c8';
+  const neon = 'var(--color-neon)';
+  const fuchsia = 'var(--color-fuchsia)';
+  const inactiveText = alpha('var(--color-muted)', 35);
   const activeColor = isES ? fuchsia : neon;
-  const activeGlow = isES
-    ? '0 0 6px #ff00c8, 0 0 18px #ff00c866'
-    : '0 0 6px #00ffff, 0 0 18px #00ffff66';
+  const activeGlow = `0 0 6px ${activeColor}, 0 0 18px ${alpha(activeColor, 40)}`;
+  const labelGlow = (color: string) => `0 0 8px ${color}, 0 0 20px ${alpha(color, 40)}`;
+  const bracket = `1px solid ${alpha(activeColor, 53)}`;
 
   // 13 tick marks: every 4th is taller
   const ticks = Array.from({ length: 13 }, (_, i) => ({
@@ -36,7 +41,7 @@ export default function LangToggle({ locale, path }: LangToggleProps) {
         flexDirection: 'column',
         alignItems: 'center',
         gap: '3px',
-        fontFamily: "'JetBrains Mono', 'IBM Plex Mono', monospace",
+        fontFamily: 'var(--font-body)',
         userSelect: 'none',
       }}
     >
@@ -45,7 +50,7 @@ export default function LangToggle({ locale, path }: LangToggleProps) {
         style={{
           fontSize: '7px',
           letterSpacing: '0.15em',
-          color: 'rgba(192, 200, 208, 0.45)',
+          color: alpha('var(--color-muted)', 45),
           textTransform: 'uppercase',
         }}
       >
@@ -58,8 +63,8 @@ export default function LangToggle({ locale, path }: LangToggleProps) {
           position: 'relative',
           width: '106px',
           height: '26px',
-          background: 'linear-gradient(180deg, #0a0e1a 0%, #050810 100%)',
-          border: `1px solid ${activeColor}55`,
+          background: 'linear-gradient(180deg, var(--color-surface) 0%, var(--color-bg) 100%)',
+          border: `1px solid ${alpha(activeColor, 33)}`,
           borderRadius: '2px',
           display: 'flex',
           alignItems: 'stretch',
@@ -69,16 +74,16 @@ export default function LangToggle({ locale, path }: LangToggleProps) {
         {/* Corner L-brackets */}
         {/* Top-left */}
         <div style={{ position: 'absolute', top: 2, left: 2, width: 6, height: 6,
-          borderTop: `1px solid ${activeColor}88`, borderLeft: `1px solid ${activeColor}88` }} />
+          borderTop: bracket, borderLeft: bracket }} />
         {/* Top-right */}
         <div style={{ position: 'absolute', top: 2, right: 2, width: 6, height: 6,
-          borderTop: `1px solid ${activeColor}88`, borderRight: `1px solid ${activeColor}88` }} />
+          borderTop: bracket, borderRight: bracket }} />
         {/* Bottom-left */}
         <div style={{ position: 'absolute', bottom: 2, left: 2, width: 6, height: 6,
-          borderBottom: `1px solid ${activeColor}88`, borderLeft: `1px solid ${activeColor}88` }} />
+          borderBottom: bracket, borderLeft: bracket }} />
         {/* Bottom-right */}
         <div style={{ position: 'absolute', bottom: 2, right: 2, width: 6, height: 6,
-          borderBottom: `1px solid ${activeColor}88`, borderRight: `1px solid ${activeColor}88` }} />
+          borderBottom: bracket, borderRight: bracket }} />
 
         {/* Center divider hairline */}
         <div style={{
@@ -87,7 +92,7 @@ export default function LangToggle({ locale, path }: LangToggleProps) {
           top: '20%',
           height: '60%',
           width: '1px',
-          background: 'rgba(255,255,255,0.12)',
+          background: alpha('var(--color-white)', 12),
           transform: 'translateX(-50%)',
         }} />
 
@@ -100,10 +105,10 @@ export default function LangToggle({ locale, path }: LangToggleProps) {
             width: 'calc(50% - 4px)',
             left: isES ? 'calc(50% + 2px)' : '2px',
             transition: 'left 0.35s cubic-bezier(0.4, 0, 0.2, 1), background 0.35s, border-color 0.35s, box-shadow 0.35s',
-            background: `${activeColor}22`,
+            background: alpha(activeColor, 13),
             border: `1px solid ${activeColor}`,
             borderRadius: '1px',
-            boxShadow: `inset 0 0 6px ${activeColor}44, ${activeGlow}`,
+            boxShadow: `inset 0 0 6px ${alpha(activeColor, 27)}, ${activeGlow}`,
           }}
         />
 
@@ -123,8 +128,8 @@ export default function LangToggle({ locale, path }: LangToggleProps) {
             textDecoration: 'none',
             position: 'relative',
             zIndex: 1,
-            color: !isES ? neon : 'rgba(192,200,208,0.35)',
-            textShadow: !isES ? '0 0 8px #00ffff, 0 0 20px #00ffff66' : 'none',
+            color: !isES ? neon : inactiveText,
+            textShadow: !isES ? labelGlow(neon) : 'none',
             transition: 'color 0.35s, text-shadow 0.35s',
           }}
         >
@@ -147,8 +152,8 @@ export default function LangToggle({ locale, path }: LangToggleProps) {
             textDecoration: 'none',
             position: 'relative',
             zIndex: 1,
-            color: isES ? fuchsia : 'rgba(192,200,208,0.35)',
-            textShadow: isES ? '0 0 8px #ff00c8, 0 0 20px #ff00c866' : 'none',
+            color: isES ? fuchsia : inactiveText,
+            textShadow: isES ? labelGlow(fuchsia) : 'none',
             transition: 'color 0.35s, text-shadow 0.35s',
           }}
         >
@@ -164,7 +169,7 @@ export default function LangToggle({ locale, path }: LangToggleProps) {
             style={{
               width: '1px',
               height: tick.tall ? '6px' : '3px',
-              background: `${activeColor}44`,
+              background: alpha(activeColor, 27),
               transition: 'background 0.35s',
             }}
           />

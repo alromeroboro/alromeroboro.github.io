@@ -44,7 +44,7 @@ export default function ExperienceAccordion({ jobs, skillIcons }: Props) {
   }
 
   return (
-    <div className="flex flex-col divide-y divide-accent/20 border border-accent/30 bg-[rgba(18,0,4,0.85)] shadow-[0_0_18px_rgba(255,0,60,0.12)]">
+    <div className="flex flex-col divide-y divide-accent/20 border border-accent/30 bg-panel-accent/85 shadow-[0_0_18px_--alpha(var(--color-accent)/12%)]">
       {jobs.map((job, i) => {
         const isOpen = open === i;
         return (

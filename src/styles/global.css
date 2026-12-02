@@ -15,6 +15,14 @@ html {
   --color-muted:   #c0c8d0;
   --color-border:  #0e1e2e;
   --color-panel:   #060b12;
+  --color-surface: #0a0e1a;   /* raised control surface (lang toggle) */
+  --color-deep-blue: #0050c8; /* atmospheric orb */
+
+  /* Near-black panel fills tinted toward each section colour (use with /NN opacity) */
+  --color-panel-neon:    #000810;
+  --color-panel-fuchsia: #0a000e;
+  --color-panel-amber:   #120800;
+  --color-panel-accent:  #120004;
 
   /* ── Fonts ──────────────────────────────── */
   --font-display: "Orbitron", "Share Tech Mono", monospace;
@@ -103,6 +111,47 @@ html {
 
 @utility panel-holo {
   animation: holo-pulse 5s ease-in-out infinite;
+}
+
+/* ── Charge sweep button ─────────────────────────────── */
+.btn-charge {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: box-shadow 0.4s ease, border-color 0.35s ease, color 0.2s ease;
+}
+
+.btn-charge::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-charge:hover::before { transform: scaleX(1); }
+
+/* Colour variants — set --btn-color, the rules below do the rest */
+.btn-charge-neon    { --btn-color: var(--color-neon); }
+.btn-charge-fuchsia { --btn-color: var(--color-fuchsia); }
+.btn-charge-accent  { --btn-color: var(--color-accent); }
+
+.btn-charge::before {
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--btn-color) 18%, transparent) 0%,
+    color-mix(in oklab, var(--btn-color) 8%, transparent) 100%
+  );
+}
+.btn-charge:hover {
+  border-color: color-mix(in oklab, var(--btn-color) 85%, transparent);
+  color: var(--color-white);
+  text-shadow: 0 0 8px var(--btn-color);
+  box-shadow:
+    0 0 18px color-mix(in oklab, var(--btn-color) 45%, transparent),
+    0 0 40px color-mix(in oklab, var(--btn-color) 15%, transparent);
 }
 
 /* ── Keyframes ────────────────────────────── */

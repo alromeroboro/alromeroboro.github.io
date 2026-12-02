@@ -8,8 +8,7 @@ interface Props {
 }
 const { title, skills, fullWidth = false } = Astro.props;
 ---
-<div class:list={['relative border border-amber/30 p-4', { 'sm:col-span-2': fullWidth }]}
-     style="background: rgba(18,8,0,0.75);">
+<div class:list={['relative border border-amber/30 p-4 bg-panel-amber/75', { 'sm:col-span-2': fullWidth }]}>
   <div class="absolute top-0 left-0 w-3 h-3 border-t border-l border-amber/60"></div>
   <div class="absolute bottom-0 right-0 w-3 h-3 border-b border-r border-amber/60"></div>
   <div class="flex items-center gap-2 mb-3">

@@ -21,6 +21,16 @@ export default function RainEffect() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    // Canvas can't resolve CSS variables, so read the @theme tokens once and
+    // convert them to "r,g,b" triplets for rgba() gradient stops.
+    const rootStyle = getComputedStyle(document.documentElement);
+    const tokenRgb = (name: string) => {
+      const hex = rootStyle.getPropertyValue(`--color-${name}`).trim().replace('#', '');
+      const n = parseInt(hex.length === 3 ? hex.replace(/./g, '$&$&') : hex.slice(0, 6), 16);
+      return `${(n >> 16) & 255},${(n >> 8) & 255},${n & 255}`;
+    };
+    const rgb = { neon: tokenRgb('neon'), fuchsia: tokenRgb('fuchsia'), amber: tokenRgb('amber') };
+
     const dropCount = () => (window.innerWidth < 640 ? 100 : 260);
 
     const resize = () => {
@@ -48,7 +58,7 @@ export default function RainEffect() {
     const draw = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       for (const drop of drops) {
-        const color = drop.isAmber ? '255,140,0' : drop.isFuchsia ? '255,0,200' : '0,255,255';
+        const color = drop.isAmber ? rgb.amber : drop.isFuchsia ? rgb.fuchsia : rgb.neon;
         const grad = ctx.createLinearGradient(
           drop.x, drop.y,
           drop.x - drop.speed * 0.15, drop.y + drop.length

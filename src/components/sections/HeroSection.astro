@@ -19,8 +19,8 @@ const t = useTranslations(locale);
   <div class="city-glow" aria-hidden="true"></div>
 
   <!-- Role tagline — fuchsia -->
-  <div class="p-2 sm:p-3 self-stretch mx-2 sm:mx-4" style="background: rgba(10,0,14,0.85); box-shadow: 0 0 6px #ff00c833, 0 0 18px #ff00c81a;" aria-hidden="true">
-    <p class="relative z-10 font-display text-fuchsia text-sm tracking-widest uppercase text-center w-full" style="text-shadow: 0 0 6px #ff00c888, 0 0 20px #ff00c844;">
+  <div class="p-2 sm:p-3 self-stretch mx-2 sm:mx-4 bg-panel-fuchsia/85 shadow-[0_0_6px_--alpha(var(--color-fuchsia)/20%),0_0_18px_--alpha(var(--color-fuchsia)/10%)]" aria-hidden="true">
+    <p class="relative z-10 font-display text-fuchsia text-sm tracking-widest uppercase text-center w-full text-shadow-[0_0_6px_--alpha(var(--color-fuchsia)/53%),0_0_20px_--alpha(var(--color-fuchsia)/27%)]">
       {t('hero.role')}
     </p>
     <div class="relative z-10 flex justify-center items-center gap-4 w-full mt-2">
@@ -33,14 +33,13 @@ const t = useTranslations(locale);
   </div>
 
   <!-- City banner -->
-  <div class="relative z-10 w-full -mt-[10px] overflow-hidden city-banner h-[120px] sm:h-[200px]"
-       style="background-image: url('/images/callao.png'); background-size: 100% auto; background-position: bottom; border-top: 1px solid rgba(0,255,255,0.35); border-bottom: 1px solid rgba(0,255,255,0.35); box-shadow: 0 -1px 8px rgba(0,255,255,0.15), 0 1px 8px rgba(0,255,255,0.15);">
+  <div class="relative z-10 w-full -mt-[10px] overflow-hidden city-banner h-[120px] sm:h-[200px] border-y border-neon/35 shadow-[0_-1px_8px_--alpha(var(--color-neon)/15%),0_1px_8px_--alpha(var(--color-neon)/15%)]"
+       style="background-image: url('/images/callao.png'); background-size: 100% auto; background-position: bottom;">
     <div class="noise-grain absolute inset-0 pointer-events-none"></div>
   </div>
 
   <!-- Nav button bar -->
-  <div class="relative z-10 mt-1 py-3 px-6 hidden sm:flex items-center justify-center gap-6 sm:gap-10"
-     style="background: rgba(5,8,16,0.82); border-top: 1px solid rgba(0,255,255,0.12); border-bottom: 1px solid rgba(0,255,255,0.12); box-shadow: 0 4px 16px rgba(0,0,0,0.5);">
+  <div class="relative z-10 mt-1 py-3 px-6 hidden sm:flex items-center justify-center gap-6 sm:gap-10 bg-bg/82 border-y border-neon/12 shadow-[0_4px_16px_--alpha(var(--color-black)/50%)]">
 
     <a href="#about" class="nav-scroll-btn group inline-flex flex-col items-center gap-0.5 text-neon/60 hover:text-neon transition-colors duration-300">
       <span class="text-[9px] tracking-[0.35em] font-display uppercase">{t('nav.about')}</span>
