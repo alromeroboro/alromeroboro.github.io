@@ -1,5 +1,9 @@
 export interface Project {
   name: string;
+  /** Optional logo shown before the project name, e.g. '/images/ll.png' */
+  icon?: string;
+  /** Optional paragraph shown under the project name */
+  description?: string;
   skills: string[];
 }
 
@@ -9,13 +13,28 @@ export interface Job {
   position: string;
   date: string;
   location: string;
-  description: string;
+  description?: string;
   skills?: string[];
   projects?: Project[];
 }
 
 export const jobs: Record<string, Job[]> = {
   en: [
+    {
+      name: 'Quental',
+      icon: '/images/qu.png',
+      position: 'Frontend Developer',
+      date: '2026 – Present',
+      location: 'Madrid, Spain',
+      projects: [
+        {
+          name: 'LaLiga',
+          icon: '/images/ll.png',
+          description: 'Working through Quental as a Frontend Developer for LaLiga, my main task was developing modern interfaces with React and TypeScript in agile teams. I built reusable UI components with MUI, documented them in Storybook and covered them with unit tests in Jest.',
+          skills: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Storybook', 'MUI', 'Agile methodologies', 'Jest'],
+        },
+      ],
+    },
     {
       name: 'Blinklearning',
       icon: '/images/bl.png',
@@ -49,6 +68,21 @@ export const jobs: Record<string, Job[]> = {
     },
   ],
   es: [
+    {
+      name: 'Quental',
+      icon: '/images/qu.png',
+      position: 'Desarrollador Frontend',
+      date: '2026 – Actualidad',
+      location: 'Madrid, España',
+      projects: [
+        {
+          name: 'LaLiga',
+          icon: '/images/ll.png',
+          description: 'Trabajando a través de Quental como Frontend Developer para LaLiga, mi principal tarea fue el desarrollo de interfaces modernas con React y TypeScript en equipos ágiles. Creé componentes de UI reutilizables con MUI, los documenté en Storybook y los cubrí con tests unitarios en Jest.',
+          skills: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Storybook', 'MUI', 'Agile methodologies', 'Jest'],
+        },
+      ],
+    },
     {
       name: 'Blinklearning',
       icon: '/images/bl.png',
@@ -94,6 +128,8 @@ export const skillIcons: Record<string, string> = {
   'Astro':        'astro',
   'Redux':        'redux',
   'Storybook':    'storybook',
+  'MUI':          'mui',
+  'Jest':         'jest',
   'PHP':          'php',
   'Laravel':      'laravel',
   'Python':       'python',

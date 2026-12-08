@@ -2,6 +2,10 @@ import { useState } from 'react';
 
 interface Project {
   name: string;
+  /** Optional logo shown before the project name, e.g. '/images/ll.png' */
+  icon?: string;
+  /** Optional paragraph shown under the project name */
+  description?: string;
   skills: string[];
 }
 
@@ -11,7 +15,7 @@ interface Job {
   position: string;
   date: string;
   location: string;
-  description: string;
+  description?: string;
   skills?: string[];
   projects?: Project[];
 }
@@ -103,9 +107,11 @@ export default function ExperienceAccordion({ jobs, skillIcons, projectsLabel }:
                 </div>
 
                 {/* Description */}
-                <p className="text-xs sm:text-sm text-muted/80 leading-relaxed mb-4">
-                  {job.description}
-                </p>
+                {job.description && (
+                  <p className="text-xs sm:text-sm text-muted/80 leading-relaxed mb-4">
+                    {job.description}
+                  </p>
+                )}
 
                 {/* Skills */}
                 {job.skills && job.skills.length > 0 && (
@@ -125,9 +131,17 @@ export default function ExperienceAccordion({ jobs, skillIcons, projectsLabel }:
                     <div className="border border-accent/20 flex flex-col divide-y divide-accent/20">
                       {job.projects.map((project, pi) => (
                         <div key={pi} className="px-3 py-3">
-                          <span className="text-muted/80 font-display tracking-wide text-xs block mb-2">
+                          <span className="text-muted/80 font-display tracking-wide text-xs flex items-center gap-2 mb-2">
+                            {project.icon && (
+                              <img src={project.icon} alt="" className="h-5 w-auto max-w-16 object-contain" loading="lazy" />
+                            )}
                             {project.name}
                           </span>
+                          {project.description && (
+                            <p className="text-xs sm:text-sm text-muted/80 leading-relaxed mb-3">
+                              {project.description}
+                            </p>
+                          )}
                           <div className="flex flex-wrap gap-1.5">
                             {project.skills.map((skill) => (
                               <SkillTag key={skill} skill={skill} />
